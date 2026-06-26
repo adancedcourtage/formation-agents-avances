@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Avancée — Orchestration d'Agents IA pour l'Entreprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#0f0f13;--bg2:#16161e;--bg3:#1e1e2a;--border:rgba(255,255,255,.08);--text:#e8e8f0;--text2:#9090a8;--ac:#f59e0b;--ac2:#d97706;--green:#10b981;--blue:#3b82f6;--purple:#8b5cf6;--red:#ef4444;--r:12px;--r2:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.hdr{background:linear-gradient(135deg,#1a0800 0%,#0f0f13 50%,#0a0a1a 100%);border-bottom:1px solid var(--border);padding:44px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,rgba(245,158,11,.12) 0%,transparent 55%),radial-gradient(ellipse at 75% 50%,rgba(139,92,246,.09) 0%,transparent 55%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);color:var(--ac);border-radius:20px;padding:5px 16px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:18px}
+.htitle{font-size:clamp(22px,4vw,40px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px}
+.htitle span{color:var(--ac)}
+.hsub{color:var(--text2);font-size:15px;max-width:580px;margin:0 auto 28px}
+.hstats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.hstat-v{font-size:22px;font-weight:700;color:var(--ac)}
+.hstat-l{font-size:12px;color:var(--text2);margin-top:2px}
+.pgw{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;position:sticky;top:0;z-index:100}
+.pgt{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.pgl{color:var(--text2)}.pgp{color:var(--ac);font-weight:600}
+.pgb{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.pgf{height:100%;background:linear-gradient(90deg,var(--ac),var(--purple));border-radius:2px;transition:width .4s ease}
+.mnav{display:flex;gap:6px;padding:14px 20px;overflow-x:auto;background:var(--bg2);border-bottom:1px solid var(--border);scrollbar-width:none}
+.mnav::-webkit-scrollbar{display:none}
+.mbtn{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.mbtn:hover{border-color:var(--ac);color:var(--ac)}
+.mbtn.active{background:var(--ac);border-color:var(--ac);color:#000;font-weight:700}
+.main{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.sec{display:none;padding-top:32px}.sec.on{display:block}
+.sh{margin-bottom:26px}
+.sh-n{color:var(--ac);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.sh-t{font-size:clamp(20px,3vw,28px);font-weight:700;color:#fff;margin-bottom:8px}
+.sh-s{color:var(--text2);font-size:15px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.ct{font-size:15px;font-weight:600;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ct i{color:var(--ac)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.ib{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;font-size:14px;color:#93c5fd}
+.wb{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;font-size:14px;color:#fcd34d}
+.sb{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;font-size:14px;color:#6ee7b7}
+.db{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;font-size:14px;color:#fca5a5}
+.code{background:#0d0d17;border:1px solid var(--border);border-radius:var(--r2);padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a5f3fc;line-height:1.9;overflow-x:auto;margin-bottom:14px;white-space:pre-wrap}
+.code .cm{color:#6ee7b7}.code .cs{color:#fcd34d}.code .ck{color:#c4b5fd}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500}
+.to{background:rgba(245,158,11,.15);color:var(--ac)}
+.tg{background:rgba(16,185,129,.15);color:#10b981}
+.tb{background:rgba(59,130,246,.15);color:#3b82f6}
+.tp{background:rgba(139,92,246,.15);color:#8b5cf6}
+.tr{background:rgba(239,68,68,.15);color:#ef4444}
+.divr{border:none;border-top:1px solid var(--border);margin:24px 0}
+h3{font-size:16px;font-weight:600;color:#fff;margin:20px 0 10px}
+p{color:var(--text2);font-size:14px;margin-bottom:12px}
+strong{color:var(--text)}
+ul.sl{list-style:none;margin-bottom:14px}
+ul.sl li{padding:5px 0;color:var(--text2);font-size:14px;display:flex;align-items:flex-start;gap:8px}
+ul.sl li::before{content:'→';color:var(--ac);flex-shrink:0}
+ul.sl li strong{color:var(--text)}
+.arch{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.arch-t{background:var(--bg3);padding:10px 16px;font-size:13px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border)}
+.arch-b{padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.abox{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;text-align:center;min-width:140px}
+.ao{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);color:var(--ac)}
+.ab{background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.4);color:#60a5fa}
+.ag{background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.4);color:#34d399}
+.apr{background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.4);color:#a78bfa}
+.ar{background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#f87171}
+.arow{color:var(--text2);font-size:20px;line-height:1}
+.aflex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dtab{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.dbtn{padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;cursor:pointer;transition:all .2s}
+.dbtn:hover{border-color:var(--ac);color:var(--ac)}
+.dbtn.active{background:rgba(245,158,11,.12);border-color:var(--ac);color:var(--ac);font-weight:600}
+.tc{display:none}.tc.on{display:block}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+.cmp th{background:var(--bg3);padding:10px 14px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);border-bottom:1px solid var(--border)}
+.cmp td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2)}
+.cmp tr:last-child td{border-bottom:none}
+.cmp tr:hover td{background:rgba(255,255,255,.02)}
+.steps{counter-reset:s}
+.step{display:flex;gap:16px;margin-bottom:20px}
+.snum{width:32px;height:32px;border-radius:50%;background:rgba(245,158,11,.2);border:2px solid var(--ac);color:var(--ac);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sb2{flex:1}
+.st{font-weight:600;color:#fff;margin-bottom:4px}
+.sd{color:var(--text2);font-size:14px}
+.qi{margin-bottom:24px}
+.qq{font-weight:600;color:#fff;margin-bottom:12px;font-size:15px}
+.qo{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:8px;border-radius:var(--r2);border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit}
+.qo:hover{border-color:var(--ac);background:rgba(245,158,11,.07)}
+.qo.ok{border-color:var(--green);background:rgba(16,185,129,.1);color:#6ee7b7}
+.qo.ko{border-color:var(--red);background:rgba(239,68,68,.1);color:#fca5a5}
+.cli{list-style:none}
+.cll{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:var(--r2);margin-bottom:4px;cursor:pointer;transition:background .2s}
+.cll:hover{background:var(--bg3)}
+.cll input{width:16px;height:16px;accent-color:var(--ac);flex-shrink:0;margin-top:2px;cursor:pointer}
+.cll span{font-size:14px;color:var(--text)}
+.cll.ck span{text-decoration:line-through;color:var(--text2)}
+.ex-box{background:var(--bg2);border:1px solid rgba(245,158,11,.2);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.ex-t{color:var(--ac);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ex-ta{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:12px;color:var(--text);font-family:inherit;font-size:14px;min-height:90px;resize:vertical}
+.ex-ta:focus{outline:none;border-color:var(--ac)}
+.ex-btn{margin-top:10px;padding:9px 20px;background:var(--ac);color:#000;border:none;border-radius:var(--r2);font-weight:600;font-size:14px;cursor:pointer;transition:background .2s;font-family:inherit}
+.ex-btn:hover{background:var(--ac2)}
+.ex-res{margin-top:12px;padding:12px;border-radius:var(--r2);font-size:14px;display:none}
+.roi-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.roi-row{display:flex;flex-direction:column;gap:6px}
+.roi-lbl{font-size:13px;color:var(--text2)}
+.roi-fi{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:10px 14px;color:var(--text);font-size:15px;font-weight:600;width:100%;font-family:inherit}
+.roi-fi:focus{outline:none;border-color:var(--ac)}
+.roi-out{grid-column:1/-1;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:var(--r);padding:18px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;margin-top:4px}
+.roi-rv{font-size:26px;font-weight:700;color:var(--ac);display:block}
+.roi-rl{font-size:12px;color:var(--text2)}
+.sc-box{text-align:center;padding:24px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-top:16px;display:none}
+.sc-v{font-size:48px;font-weight:700;color:var(--ac)}
+.sc-l{color:var(--text2);margin-top:4px}
+.nftr{display:flex;gap:12px;justify-content:space-between;padding-top:32px;border-top:1px solid var(--border);margin-top:32px}
+.nbtn{padding:10px 20px;border-radius:var(--r2);border:1px solid var(--border);background:transparent;color:var(--text);font-size:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;font-family:inherit}
+.nbtn:hover{border-color:var(--ac);color:var(--ac)}
+.nbtn.pr{background:var(--ac);border-color:var(--ac);color:#000;font-weight:600}
+.nbtn.pr:hover{background:var(--ac2)}
+.offer{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.oh{padding:16px 20px;border-bottom:1px solid var(--border)}
+.oh.s1{background:rgba(59,130,246,.1)}
+.oh.s2{background:rgba(245,158,11,.1)}
+.oh.s3{background:rgba(139,92,246,.1)}
+.on{font-weight:700;font-size:16px;color:#fff}
+.op{font-size:22px;font-weight:700;color:var(--ac);margin-top:4px}
+.ob{padding:16px 20px}
+.ol{font-size:14px;color:var(--text2);padding:4px 0;display:flex;align-items:flex-start;gap:8px}
+.ol::before{content:'✓';color:var(--green);flex-shrink:0}
+.cta-f{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(139,92,246,.1));border:1px solid rgba(245,158,11,.3);border-radius:var(--r);padding:32px;text-align:center;margin-top:24px}
+.cta-f h3{font-size:22px;color:#fff;margin-bottom:8px}
+.cta-f p{color:var(--text2);margin-bottom:20px;font-size:15px}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--ac);color:#000;border:none;border-radius:var(--r2);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s;font-family:inherit}
+.cta-btn:hover{background:var(--ac2)}
+.canvas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.cc{background:var(--bg2);padding:14px}
+.cc.full{grid-column:1/-1}
+.cc-l{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);font-weight:600;margin-bottom:5px}
+.cc-v{font-size:14px;color:var(--text)}
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:14px}
+.fnode{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:10px 14px;font-size:13px;font-weight:600;color:#fff;text-align:center;min-width:110px}
+.fnode.ao2{border-color:rgba(245,158,11,.4);color:var(--ac)}
+.fnode.ab2{border-color:rgba(59,130,246,.4);color:#60a5fa}
+.fnode.ag2{border-color:rgba(16,185,129,.4);color:#34d399}
+.fnode.apr2{border-color:rgba(139,92,246,.4);color:#a78bfa}
+.farr{color:var(--text2);font-size:18px;padding:0 6px;flex-shrink:0}
+@media(max-width:600px){.g2,.g3,.roi-wrap,.canvas{grid-template-columns:1fr}.cc.full{grid-column:auto}.hstats{gap:20px}.nftr{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="badge"><i class="ti ti-brain"></i> NIVEAU 2 — EXPERT</div>
+  <div class="htitle">Orchestration d'<span>Agents IA</span><br>pour l'Entreprise</div>
+  <div class="hsub">De la conception à la vente : maîtrisez les systèmes multi-agents et devenez consultant expert en automatisation IA.</div>
+  <div class="hstats">
+    <div><div class="hstat-v">10</div><div class="hstat-l">Modules</div></div>
+    <div><div class="hstat-v">5h</div><div class="hstat-l">de formation</div></div>
+    <div><div class="hstat-v">8</div><div class="hstat-l">Cas d'usage réels</div></div>
+    <div><div class="hstat-v">3</div><div class="hstat-l">Outils interactifs</div></div>
+  </div>
+</div>
+
+<div class="pgw">
+  <div class="pgt"><span class="pgl" id="pg-lbl">Module 1 / 10</span><span class="pgp" id="pg-pct">10%</span></div>
+  <div class="pgb"><div class="pgf" id="pg-fill" style="width:10%"></div></div>
+</div>
+
+<div class="mnav">
+  <button class="mbtn active" onclick="gm(1)">1. L'ère des Agents</button>
+  <button class="mbtn" onclick="gm(2)">2. Architecture</button>
+  <button class="mbtn" onclick="gm(3)">3. Concevoir un Agent</button>
+  <button class="mbtn" onclick="gm(4)">4. Outils & Stack</button>
+  <button class="mbtn" onclick="gm(5)">5. Patterns Avancés</button>
+  <button class="mbtn" onclick="gm(6)">6. Cas d'Usage</button>
+  <button class="mbtn" onclick="gm(7)">7. Implémentation</button>
+  <button class="mbtn" onclick="gm(8)">8. Devenir Expert</button>
+  <button class="mbtn" onclick="gm(9)">9. Votre Business</button>
+  <button class="mbtn" onclick="gm(10)">10. Ressources</button>
+</div>
+
+<div class="main">
+
+<!-- MODULE 1 -->
+<div class="sec on" id="m1">
+<div class="sh">
+  <div class="sh-n">Module 01 — Fondations</div>
+  <div class="sh-t">L'ère des Agents IA</div>
+  <div class="sh-s">Comprendre ce qu'est réellement un agent IA, pourquoi c'est différent, et quelle opportunité ça représente.</div>
+</div>
+
+<div class="ib"><strong>Prérequis :</strong> Avoir suivi la formation Claude Pro de niveau 1. Vous savez déjà créer un Project Claude avec des instructions. Ici, on passe à la vitesse supérieure.</div>
+
+<h3>Chatbot vs Automatisation vs Agent — La vraie différence</h3>
+<table class="cmp">
+  <tr><th>Dimension</th><th>Chatbot simple</th><th>Automatisation (n8n)</th><th>Agent IA</th></tr>
+  <tr><td><strong>Intelligence</strong></td><td>Règles fixes</td><td>Workflow figé</td><td>Raisonnement dynamique</td></tr>
+  <tr><td><strong>Adaptabilité</strong></td><td>Aucune</td><td>Faible</td><td>Élevée</td></tr>
+  <tr><td><strong>Objectif</strong></td><td>Répondre à une question</td><td>Exécuter une tâche</td><td>Atteindre un but</td></tr>
+  <tr><td><strong>Mémoire</strong></td><td>Session uniquement</td><td>Base de données</td><td>Multi-niveaux</td></tr>
+  <tr><td><strong>Outils</strong></td><td>Aucun</td><td>Prédéfinis</td><td>Sélectionnés dynamiquement</td></tr>
+  <tr><td><strong>Erreurs</strong></td><td>Bloqué</td><td>Exception levée</td><td>Se réajuste</td></tr>
+</table>
+
+<div class="wb"><strong>Définition clé :</strong> Un agent IA est un système qui <em>perçoit son environnement, raisonne, prend des décisions, utilise des outils</em> et <em>agit</em> pour atteindre un objectif — en s'adaptant à chaque situation.</div>
+
+<h3>Pourquoi maintenant ?</h3>
+<div class="g3">
+  <div class="card">
+    <div class="ct"><i class="ti ti-cpu"></i> LLMs plus puissants</div>
+    <p>Claude 3.5+, GPT-4o, Gemini 1.5 : les modèles raisonnent vraiment. Ils ne font plus que "prédire le mot suivant".</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-plug"></i> Outils accessibles</div>
+    <p>n8n, Make, Claude Projects, MCP : orchestrer des agents ne nécessite plus de coder. C'est possible aujourd'hui.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-trending-up"></i> Adoption entreprises</div>
+    <p>Les PME cherchent à automatiser. Elles n'ont pas les ressources pour recruter des équipes tech. Vous êtes leur solution.</p>
+  </div>
+</div>
+
+<h3>L'opportunité consultant</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct"><i class="ti ti-target"></i> Le marché</div>
+    <ul class="sl">
+      <li><strong>90% des PME</strong> n'ont pas encore déployé d'agents IA</li>
+      <li><strong>72% des dirigeants</strong> veulent automatiser en 2025</li>
+      <li><strong>Manque de talents</strong> : les experts sont rares et chers</li>
+      <li><strong>You're early</strong> : le marché se forme maintenant</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-currency-euro"></i> Les revenus possibles</div>
+    <ul class="sl">
+      <li><strong>Audit IA :</strong> 1 500 – 5 000 € / mission</li>
+      <li><strong>Déploiement agents :</strong> 5 000 – 25 000 € / projet</li>
+      <li><strong>Formation entreprise :</strong> 2 000 – 8 000 € / jour</li>
+      <li><strong>Maintenance mensuelle :</strong> 500 – 3 000 € / mois</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sb"><strong>Ce que vous serez capable de faire après cette formation :</strong> Concevoir un système d'agents IA pour n'importe quel processus métier, l'implémenter avec des outils no-code, et le vendre à des entreprises clientes.</div>
+
+<h3>Quiz de démarrage</h3>
+<div class="qi">
+  <div class="qq">Un agent IA reçoit une tâche : "Trouver les 10 meilleurs prospects pour notre produit et envoyer un email personnalisé à chacun." Que fait-il différemment d'un chatbot ?</div>
+  <button class="qo" onclick="qa('q1a',this,false)">Il répond à la question et s'arrête là</button>
+  <button class="qo" onclick="qa('q1a',this,true)">Il décompose la tâche, cherche des infos, rédige et envoie — de façon autonome</button>
+  <button class="qo" onclick="qa('q1a',this,false)">Il suit un workflow prédéfini sans s'adapter</button>
+</div>
+<div class="qi">
+  <div class="qq">Quelle est la vraie valeur d'un consultant en agents IA pour une entreprise ?</div>
+  <button class="qo" onclick="qa('q2a',this,false)">Installer un logiciel IA</button>
+  <button class="qo" onclick="qa('q2a',this,false)">Apprendre aux employés à utiliser ChatGPT</button>
+  <button class="qo" onclick="qa('q2a',this,true)">Identifier les processus à automatiser et concevoir des agents sur mesure qui économisent du temps et de l'argent</button>
+</div>
+<div class="sc-box" id="sc1"><div class="sc-v" id="sv1">0/2</div><div class="sc-l">Bonne compréhension des bases !</div></div>
+
+<div class="nftr"><div></div><button class="nbtn pr" onclick="gm(2)"><i class="ti ti-arrow-right"></i> Module 2 : Architecture</button></div>
+</div>
+
+<!-- MODULE 2 -->
+<div class="sec" id="m2">
+<div class="sh">
+  <div class="sh-n">Module 02 — Architecture</div>
+  <div class="sh-t">Les 4 Architectures Multi-Agents</div>
+  <div class="sh-s">Comprendre comment les agents peuvent travailler ensemble — et choisir le bon pattern selon le cas d'usage.</div>
+</div>
+
+<h3>Agent unique vs Système multi-agents</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct"><i class="ti ti-user"></i> Agent unique</div>
+    <ul class="sl">
+      <li><strong>Quand :</strong> Tâche simple et bien délimitée</li>
+      <li><strong>Avantage :</strong> Simple à mettre en place</li>
+      <li><strong>Limite :</strong> Contexte limité, pas de parallélisme</li>
+      <li><strong>Exemple :</strong> Résumer un document</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-users"></i> Multi-agents</div>
+    <ul class="sl">
+      <li><strong>Quand :</strong> Tâche complexe, multi-étapes, multi-domaines</li>
+      <li><strong>Avantage :</strong> Spécialisation, parallélisme, qualité</li>
+      <li><strong>Limite :</strong> Plus complexe à orchestrer</li>
+      <li><strong>Exemple :</strong> Analyser un marché ET rédiger un rapport complet</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Les 4 patterns d'architecture</h3>
+<div class="dtab">
+  <button class="dbtn active" onclick="st('arch',0,this)">Séquentiel</button>
+  <button class="dbtn" onclick="st('arch',1,this)">Parallèle</button>
+  <button class="dbtn" onclick="st('arch',2,this)">Hiérarchique</button>
+  <button class="dbtn" onclick="st('arch',3,this)">Boucle</button>
+</div>
+
+<div class="tc on" id="arch0">
+  <div class="arch">
+    <div class="arch-t">Pattern Séquentiel — La chaîne de production</div>
+    <div class="arch-b">
+      <div class="aflex">
+        <div class="abox ao">🔍 Agent Recherche</div><div class="arow">→</div>
+        <div class="abox ab">✍️ Agent Rédaction</div><div class="arow">→</div>
+        <div class="abox ag">✅ Agent Révision</div><div class="arow">→</div>
+        <div class="abox apr">📤 Agent Publication</div>
+      </div>
+    </div>
+  </div>
+  <p><strong>Principe :</strong> Chaque agent reçoit le résultat du précédent et enrichit le travail. Comme une chaîne de montage où chaque poste a une spécialité.</p>
+  <div class="sb"><strong>Cas d'usage :</strong> Création de contenu marketing, traitement de dossiers, pipeline de vente, analyse puis rapport.</div>
+</div>
+
+<div class="tc" id="arch1">
+  <div class="arch">
+    <div class="arch-t">Pattern Parallèle — Le travail simultané</div>
+    <div class="arch-b">
+      <div class="abox ao">🎯 Orchestrateur</div>
+      <div class="arow">↓</div>
+      <div class="aflex">
+        <div class="abox ab">🇫🇷 Agent FR</div>
+        <div class="abox ab">🇬🇧 Agent EN</div>
+        <div class="abox ab">🇩🇪 Agent DE</div>
+      </div>
+      <div class="arow">↓</div>
+      <div class="abox ag">📦 Agrégateur</div>
+    </div>
+  </div>
+  <p><strong>Principe :</strong> L'orchestrateur divise la tâche, plusieurs agents travaillent en même temps, un agrégateur compile les résultats.</p>
+  <div class="sb"><strong>Cas d'usage :</strong> Traduction multi-langues, analyse de plusieurs sources, comparaison de scénarios, tests simultanés.</div>
+</div>
+
+<div class="tc" id="arch2">
+  <div class="arch">
+    <div class="arch-t">Pattern Hiérarchique — L'organisation pyramidale</div>
+    <div class="arch-b">
+      <div class="abox ao">👑 Chef de Projet IA</div>
+      <div class="arow">↓</div>
+      <div class="aflex">
+        <div style="text-align:center">
+          <div class="abox ab" style="margin-bottom:8px">🔬 Manager Recherche</div>
+          <div class="aflex" style="gap:6px">
+            <div class="abox ag" style="min-width:90px;font-size:12px">Web</div>
+            <div class="abox ag" style="min-width:90px;font-size:12px">PDF</div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div class="abox apr" style="margin-bottom:8px">✍️ Manager Contenu</div>
+          <div class="aflex" style="gap:6px">
+            <div class="abox ag" style="min-width:90px;font-size:12px">Blog</div>
+            <div class="abox ag" style="min-width:90px;font-size:12px">Social</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p><strong>Principe :</strong> Un agent "chef" coordonne des agents "managers" qui coordonnent eux-mêmes des agents spécialisés. Copie de la structure d'une entreprise.</p>
+  <div class="sb"><strong>Cas d'usage :</strong> Projets complexes long terme, cabinets de conseil IA, opérations multi-départements.</div>
+</div>
+
+<div class="tc" id="arch3">
+  <div class="arch">
+    <div class="arch-t">Pattern Boucle — L'amélioration continue</div>
+    <div class="arch-b">
+      <div class="abox ab">✍️ Agent Rédacteur</div>
+      <div class="arow">↓</div>
+      <div class="abox ar">🔴 Agent Critique</div>
+      <div class="arow">↓</div>
+      <div class="aflex">
+        <div class="abox ag">✅ Score ≥ 8/10 → Publier</div>
+        <div class="arow" style="font-size:14px;color:var(--text2)">ou</div>
+        <div class="abox ao">🔁 Score &lt; 8 → Améliorer</div>
+      </div>
+    </div>
+  </div>
+  <p><strong>Principe :</strong> Un agent produit, un autre évalue et donne du feedback, on boucle jusqu'à atteindre un seuil de qualité.</p>
+  <div class="sb"><strong>Cas d'usage :</strong> Rédaction de haute qualité, génération de code, création d'images, tout ce qui nécessite de l'excellence.</div>
+</div>
+
+<div class="wb"><strong>Règle d'or :</strong> Commencez toujours par le pattern <strong>Séquentiel</strong>. C'est le plus simple à implémenter et il couvre 80% des besoins réels. Ne complexifiez que si nécessaire.</div>
+
+<div class="ex-box">
+  <div class="ex-t"><i class="ti ti-pencil"></i> Exercice pratique</div>
+  <p style="color:var(--text2);font-size:14px;margin-bottom:10px">Une agence immobilière veut automatiser la création de fiches produits pour ses biens à vendre. Décrivez l'architecture que vous recommanderiez et les agents impliqués.</p>
+  <textarea class="ex-ta" id="ex2-ta" placeholder="Ex: J'utiliserais un pattern séquentiel avec : Agent 1 collecte les infos du bien, Agent 2 rédige la fiche, Agent 3 génère le titre accrocheur..."></textarea>
+  <button class="ex-btn" onclick="vEx2()">Analyser ma réponse</button>
+  <div class="ex-res" id="ex2-res"></div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(1)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(3)"><i class="ti ti-arrow-right"></i> Module 3 : Concevoir un Agent</button>
+</div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="sec" id="m3">
+<div class="sh">
+  <div class="sh-n">Module 03 — Design</div>
+  <div class="sh-t">Concevoir un Agent Spécialisé</div>
+  <div class="sh-s">Les 5 composantes d'un agent performant et comment les définir pour n'importe quel métier.</div>
+</div>
+
+<h3>Les 5 composantes d'un agent</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct"><i class="ti ti-id"></i> 1. Identité & Mission</div>
+    <p>Qui est l'agent ? Quel est son rôle précis ? Plus la mission est ciblée, plus l'agent est performant. Un agent doit avoir <strong>une seule responsabilité principale</strong>.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-database"></i> 2. Mémoire & Contexte</div>
+    <p>Quelles informations l'agent connaît-il au départ ? Documents de référence, historique client, données produit. C'est sa "base de connaissances".</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-tools"></i> 3. Outils disponibles</div>
+    <p>Quelles actions l'agent peut-il effectuer ? Recherche web, envoi d'email, lecture de fichiers, appel d'API. Les outils = les "mains" de l'agent.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-arrows-exchange"></i> 4. Entrées & Sorties</div>
+    <p>Qu'est-ce que l'agent reçoit et qu'est-ce qu'il produit ? Ces interfaces doivent être précises pour que les agents puissent se passer le travail.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-shield-check"></i> 5. Règles & Limites</div>
+    <p>Ce que l'agent NE doit PAS faire. Ton à respecter, informations confidentielles, actions interdites. Les guardrails protègent le système.</p>
+  </div>
+</div>
+
+<h3>L'Agent Canvas — Votre outil de conception</h3>
+<p>Avant de créer un agent, remplissez ce canvas. Il force la réflexion sur chaque dimension essentielle.</p>
+
+<div class="canvas">
+  <div class="cc full">
+    <div class="cc-l">🎯 Identité & Mission (une phrase)</div>
+    <div class="cc-v">Ex : "Agent Qualification — Analyser les demandes entrantes, évaluer la pertinence du lead et attribuer un score de 1 à 10 avec une recommandation d'action."</div>
+  </div>
+  <div class="cc">
+    <div class="cc-l">📥 Entrées</div>
+    <div class="cc-v">Ex : Email du prospect + formulaire de contact + profil LinkedIn</div>
+  </div>
+  <div class="cc">
+    <div class="cc-l">📤 Sorties</div>
+    <div class="cc-v">Ex : Rapport JSON {score, catégorie, résumé, action_recommandée}</div>
+  </div>
+  <div class="cc">
+    <div class="cc-l">🧠 Mémoire / Contexte</div>
+    <div class="cc-v">Ex : Critères ICP (Ideal Customer Profile), grille de scoring, exemples de bons leads passés</div>
+  </div>
+  <div class="cc">
+    <div class="cc-l">🛠️ Outils</div>
+    <div class="cc-v">Ex : Recherche LinkedIn, accès CRM, lookup domaine email, base de données clients</div>
+  </div>
+  <div class="cc full">
+    <div class="cc-l">🚫 Règles & Limites</div>
+    <div class="cc-v">Ex : Ne jamais contacter directement le prospect. Ne pas partager les critères de scoring. Toujours mentionner l'incertitude si données insuffisantes.</div>
+  </div>
+</div>
+
+<h3>Types de mémoire</h3>
+<div class="g3">
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-clock"></i> Contextuelle</div>
+    <p style="font-size:13px">La conversation en cours. Disparaît à la fin de la session. Utilisée pour le raisonnement immédiat.</p>
+    <span class="tag to">Court terme</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-files"></i> Documents</div>
+    <p style="font-size:13px">PDFs, notes, fiches produits chargées dans le contexte. Reste disponible tant qu'on ne les retire pas.</p>
+    <span class="tag tb">Référence</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-database"></i> Base vectorielle</div>
+    <p style="font-size:13px">Des milliers de documents indexés. L'agent cherche et récupère ce qui est pertinent (RAG). Mémoire long terme scalable.</p>
+    <span class="tag tg">Long terme</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-table"></i> Base de données</div>
+    <p style="font-size:13px">CRM, ERP, spreadsheet. Données structurées. L'agent peut lire ET écrire. Source de vérité partagée.</p>
+    <span class="tag tp">Persistante</span>
+  </div>
+</div>
+
+<h3>Types d'outils</h3>
+<table class="cmp">
+  <tr><th>Catégorie</th><th>Exemples</th><th>Ce que ça permet</th></tr>
+  <tr><td><span class="tag tb">Recherche</span></td><td>Tavily, Perplexity, Google Search</td><td>Trouver des infos actualisées sur le web</td></tr>
+  <tr><td><span class="tag tg">Fichiers</span></td><td>Lecture PDF, CSV, Excel, Word</td><td>Analyser des documents d'entreprise</td></tr>
+  <tr><td><span class="tag to">Communication</span></td><td>Gmail, Outlook, Slack, SMS</td><td>Envoyer des messages automatisés</td></tr>
+  <tr><td><span class="tag tp">CRM / ERP</span></td><td>HubSpot, Salesforce, Zoho, SAP</td><td>Lire/écrire des données métier</td></tr>
+  <tr><td><span class="tag tr">Calcul / Code</span></td><td>Python, SQL, calculateur</td><td>Analyser des données, automatiser des calculs</td></tr>
+  <tr><td><span class="tag tb">Calendrier</span></td><td>Google Calendar, Calendly</td><td>Planifier des rendez-vous automatiquement</td></tr>
+</table>
+
+<div class="ex-box">
+  <div class="ex-t"><i class="ti ti-pencil"></i> Exercice : Remplissez un Agent Canvas</div>
+  <p style="color:var(--text2);font-size:14px;margin-bottom:10px">Choisissez un processus dans votre activité ou un secteur que vous ciblez. Décrivez les 5 composantes d'un agent qui l'automatiserait.</p>
+  <textarea class="ex-ta" id="ex3-ta" placeholder="Mission: ...&#10;Entrées: ...&#10;Sorties: ...&#10;Mémoire: ...&#10;Outils: ...&#10;Règles: ..."></textarea>
+  <button class="ex-btn" onclick="vEx3()">Valider mon canvas</button>
+  <div class="ex-res" id="ex3-res"></div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(2)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(4)"><i class="ti ti-arrow-right"></i> Module 4 : Outils & Stack</button>
+</div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="sec" id="m4">
+<div class="sh">
+  <div class="sh-n">Module 04 — Stack Technique</div>
+  <div class="sh-t">Outils & Intégrations</div>
+  <div class="sh-s">Choisir les bons outils selon votre niveau technique et les besoins de vos clients.</div>
+</div>
+
+<div class="ib"><strong>Bonne nouvelle :</strong> Vous n'avez pas besoin de coder pour orchestrer des agents IA puissants. Des outils no-code permettent de construire des systèmes sophistiqués.</div>
+
+<h3>Les 3 niveaux de stack</h3>
+<div class="dtab">
+  <button class="dbtn active" onclick="st('stack',0,this)">No-Code</button>
+  <button class="dbtn" onclick="st('stack',1,this)">Low-Code</button>
+  <button class="dbtn" onclick="st('stack',2,this)">Pro / API</button>
+</div>
+
+<div class="tc on" id="stack0">
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-brand-claude"></i> Claude Projects + MCP</div>
+      <p>Créez des agents spécialisés avec des instructions + outils MCP. Orchestration basique via conversations enchaînées.</p>
+      <div style="margin-top:8px"><span class="tag tg">Gratuit / Pro</span> <span class="tag to">Débutant</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-circuit-diode"></i> n8n (cloud)</div>
+      <p>Workflow builder visuel. Connecte Claude à +400 apps. Crée des pipelines d'agents sans une ligne de code.</p>
+      <div style="margin-top:8px"><span class="tag tb">Freemium</span> <span class="tag to">Recommandé</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-circuit-diode"></i> Make (ex-Integromat)</div>
+      <p>Alternative à n8n, plus visuel, très bon pour les intégrations CRM/email. Interface drag-and-drop intuitive.</p>
+      <div style="margin-top:8px"><span class="tag tb">Freemium</span> <span class="tag tg">Populaire</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-bolt"></i> Zapier + Claude</div>
+      <p>Le plus simple mais le moins puissant pour des agents complexes. Parfait pour des déclencheurs simples (email → agent).</p>
+      <div style="margin-top:8px"><span class="tag tb">Payant</span> <span class="tag tp">Facile</span></div>
+    </div>
+  </div>
+  <div class="sb"><strong>Recommandation :</strong> Commencez avec <strong>Claude Projects + MCP</strong> pour apprendre les concepts, puis passez à <strong>n8n</strong> pour automatiser complètement.</div>
+</div>
+
+<div class="tc" id="stack1">
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-code"></i> LangChain / LangGraph</div>
+      <p>Framework Python pour orchestrer des agents. Beaucoup de templates disponibles. Courbe d'apprentissage modérée.</p>
+      <div style="margin-top:8px"><span class="tag tg">Open source</span> <span class="tag tb">Python</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-code"></i> CrewAI</div>
+      <p>Framework spécialisé multi-agents. Définir des "équipes" d'agents avec des rôles en quelques lignes Python. Très intuitif.</p>
+      <div style="margin-top:8px"><span class="tag tg">Open source</span> <span class="tag to">Recommandé low-code</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-robot"></i> Dify</div>
+      <p>Interface graphique pour construire des workflows IA. Hébergeable soi-même. Entre no-code et low-code.</p>
+      <div style="margin-top:8px"><span class="tag tg">Open source</span> <span class="tag tb">Self-host</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-robot"></i> Flowise</div>
+      <p>Similaire à Dify, très visuel. Idéal pour créer des chatbots et agents RAG. Bon pour les démos clients.</p>
+      <div style="margin-top:8px"><span class="tag tg">Open source</span> <span class="tag tp">Démos</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tc" id="stack2">
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-api"></i> Claude API (Anthropic)</div>
+      <p>Contrôle total sur les agents. Définir les outils, gérer la mémoire, orchestrer par code. Solution la plus puissante.</p>
+      <div style="margin-top:8px"><span class="tag to">Payant à l'usage</span> <span class="tag tr">Développeur</span></div>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-plug"></i> MCP Servers custom</div>
+      <p>Construire vos propres serveurs MCP pour connecter des systèmes sur mesure (API privées, logiciels métier).</p>
+      <div style="margin-top:8px"><span class="tag tb">TypeScript / Python</span> <span class="tag tr">Avancé</span></div>
+    </div>
+  </div>
+  <div class="wb"><strong>Pour les consultants :</strong> Maîtrisez le no-code et un framework low-code (CrewAI). Sous-traitez le développement API si nécessaire. Votre valeur est dans la <em>conception</em>, pas le code.</div>
+</div>
+
+<h3>Intégrations clés par secteur</h3>
+<table class="cmp">
+  <tr><th>Secteur</th><th>CRM / ERP</th><th>Communication</th><th>Data</th></tr>
+  <tr><td><strong>Courtage / Assurance</strong></td><td>Salesforce, HubSpot</td><td>Outlook, DocuSign</td><td>PDF police, comparateurs</td></tr>
+  <tr><td><strong>Marketing</strong></td><td>HubSpot, Klaviyo</td><td>Mailchimp, Buffer</td><td>Google Analytics, Search Console</td></tr>
+  <tr><td><strong>Vente B2B</strong></td><td>Pipedrive, Zoho</td><td>LinkedIn, Gmail</td><td>Apollo.io, Clearbit</td></tr>
+  <tr><td><strong>RH</strong></td><td>Workday, BambooHR</td><td>Slack, Teams</td><td>LinkedIn, Indeed</td></tr>
+  <tr><td><strong>Finance</strong></td><td>QuickBooks, Sage</td><td>Slack alerts</td><td>Banques API, factures PDF</td></tr>
+</table>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(3)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(5)"><i class="ti ti-arrow-right"></i> Module 5 : Patterns Avancés</button>
+</div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="sec" id="m5">
+<div class="sh">
+  <div class="sh-n">Module 05 — Patterns</div>
+  <div class="sh-t">Patterns Avancés d'Orchestration</div>
+  <div class="sh-s">Les techniques qui font la différence entre un système qui "marche à peu près" et un système de qualité professionnelle.</div>
+</div>
+
+<h3>Pattern 1 : Critique & Révision</h3>
+<div class="flow">
+  <div class="fnode ao2">Agent Rédacteur</div><div class="farr">→</div>
+  <div class="fnode ab2">Brouillon v1</div><div class="farr">→</div>
+  <div class="fnode" style="border-color:rgba(239,68,68,.4);color:#f87171">Agent Critique</div><div class="farr">→</div>
+  <div class="fnode ag2">Feedback structuré</div><div class="farr">→</div>
+  <div class="fnode ao2">Agent Rédacteur</div><div class="farr">→</div>
+  <div class="fnode ag2">Version finale ✓</div>
+</div>
+<div class="code"><span class="cm">## Prompt Agent Critique</span>
+<span class="ck">RÔLE :</span> Tu es un expert en [domaine] avec 20 ans d'expérience.
+<span class="ck">MISSION :</span> Analyser ce travail et donner un score + feedback actionnable.
+
+<span class="ck">ÉVALUER :</span>
+- Précision factuelle (0-10)
+- Clarté et structure (0-10)
+- Pertinence pour l'objectif (0-10)
+
+<span class="ck">FORMAT DE RÉPONSE :</span>
+Score global : X/10
+Points forts : [liste]
+Points à améliorer : [liste précise]
+Instructions pour la v2 : [actions concrètes]</div>
+<div class="sb">Ce pattern améliore la qualité de 40-60% par rapport à un agent unique. Utilisez-le pour tout contenu important.</div>
+
+<hr class="divr">
+<h3>Pattern 2 : Spécialiste & Généraliste</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct"><i class="ti ti-user-search"></i> Agent Spécialiste</div>
+    <p>Expert pointu sur un domaine précis. Maîtrise la terminologie, les nuances, les meilleures pratiques. <strong>Va en profondeur.</strong></p>
+    <p>Ex: Agent spécialisé en fiscalité immobilière</p>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-users"></i> Agent Généraliste</div>
+    <p>Coordonne, synthétise, adapte la communication. Transforme le travail du spécialiste en quelque chose d'actionnable pour le client. <strong>Va en largeur.</strong></p>
+    <p>Ex: Agent qui explique la fiscalité en termes simples</p>
+  </div>
+</div>
+
+<hr class="divr">
+<h3>Pattern 3 : Vérification & Validation</h3>
+<p>Avant qu'un agent agisse (envoyer un email, modifier une base de données), un agent validateur vérifie que tout est correct.</p>
+<div class="code"><span class="cm">## Prompt Agent Validateur</span>
+<span class="ck">AVANT D'APPROUVER, vérifier :</span>
+□ Les données sont complètes et cohérentes
+□ Le ton est professionnel et adapté au destinataire
+□ Aucune information confidentielle n'est partagée
+□ L'action demandée est dans mon périmètre autorisé
+□ Le format de sortie correspond exactement à ce qui est attendu
+
+<span class="cs">Si tous les critères sont OK :</span> Répondre VALIDÉ + résumé en 1 ligne
+<span class="cs">Si un critère échoue :</span> Répondre BLOQUÉ + critère en échec + correction suggérée</div>
+
+<hr class="divr">
+<h3>Anti-patterns à éviter absolument</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct" style="color:var(--red)"><i class="ti ti-x"></i> Agent trop généraliste</div>
+    <p>Un agent qui "fait tout" est mauvais dans tout. Chaque agent doit avoir une responsabilité unique et claire.</p>
+    <span class="tag tr">Anti-pattern</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:var(--red)"><i class="ti ti-x"></i> Pas de gestion d'erreur</div>
+    <p>Un agent qui plante silencieusement est dangereux. Toujours prévoir : que se passe-t-il si les données manquent ?</p>
+    <span class="tag tr">Anti-pattern</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:var(--red)"><i class="ti ti-x"></i> Boucles infinies</div>
+    <p>Un agent en boucle qui ne s'arrête jamais consomme du temps et de l'argent. Toujours définir un nombre max d'itérations.</p>
+    <span class="tag tr">Anti-pattern</span>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:var(--red)"><i class="ti ti-x"></i> Actions irréversibles sans validation</div>
+    <p>Supprimer des données, envoyer des emails en masse, modifier la base clients : toujours un humain valide avant.</p>
+    <span class="tag tr">Anti-pattern</span>
+  </div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(4)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(6)"><i class="ti ti-arrow-right"></i> Module 6 : Cas d'Usage</button>
+</div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="sec" id="m6">
+<div class="sh">
+  <div class="sh-n">Module 06 — Applications Métier</div>
+  <div class="sh-t">Cas d'Usage par Secteur</div>
+  <div class="sh-s">Des systèmes multi-agents concrets, prêts à présenter à vos clients.</div>
+</div>
+
+<div class="dtab">
+  <button class="dbtn active" onclick="st('uc',0,this)">Courtage</button>
+  <button class="dbtn" onclick="st('uc',1,this)">Marketing</button>
+  <button class="dbtn" onclick="st('uc',2,this)">Vente B2B</button>
+  <button class="dbtn" onclick="st('uc',3,this)">RH</button>
+  <button class="dbtn" onclick="st('uc',4,this)">Finance</button>
+  <button class="dbtn" onclick="st('uc',5,this)">Support</button>
+</div>
+
+<div class="tc on" id="uc0">
+  <div class="wb"><strong>Courtage & Assurance</strong> — Système de qualification et devis automatisé</div>
+  <div class="arch">
+    <div class="arch-t">Système multi-agents pour courtier</div>
+    <div class="arch-b">
+      <div class="aflex">
+        <div class="abox ao">📧 Demande entrante</div><div class="arow">→</div>
+        <div class="abox ab">🔍 Agent Qualification</div>
+      </div>
+      <div class="arow">↓</div>
+      <div class="aflex">
+        <div class="abox ag">📊 Agent Analyse Risque</div><div class="arow">→</div>
+        <div class="abox apr">💰 Agent Devis</div><div class="arow">→</div>
+        <div class="abox ab">📤 Agent Email</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-search"></i> Agent Qualification</div>
+      <ul class="sl">
+        <li>Analyse le formulaire ou email de demande</li>
+        <li>Identifie le type de besoin (RC Pro, Santé, Habitation...)</li>
+        <li>Score le lead de 1 à 10 selon le potentiel</li>
+        <li>Extrait les infos clés pour l'étape suivante</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-chart-bar"></i> Agent Analyse Risque</div>
+      <ul class="sl">
+        <li>Croise les données avec le profil type</li>
+        <li>Identifie les points de risque particuliers</li>
+        <li>Recommande les garanties adaptées</li>
+        <li>Prépare les arguments de vente</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-file-invoice"></i> Agent Devis</div>
+      <ul class="sl">
+        <li>Génère une proposition personnalisée</li>
+        <li>Compare les offres disponibles</li>
+        <li>Rédige le devis en langage clair</li>
+        <li>Adapte le ton au profil client</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-mail"></i> Agent Email</div>
+      <ul class="sl">
+        <li>Rédige l'email d'accompagnement du devis</li>
+        <li>Planifie un rappel si pas de réponse à J+3</li>
+        <li>Prépare les réponses aux objections fréquentes</li>
+        <li>Met à jour le CRM automatiquement</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sb"><strong>Résultat client :</strong> Temps de réponse de 48h réduit à 15 minutes. 70% de gain de temps sur la qualification. Meilleure conversion car réponse rapide.</div>
+</div>
+
+<div class="tc" id="uc1">
+  <div class="wb"><strong>Marketing & Communication</strong> — Pipeline de contenu automatisé</div>
+  <div class="flow">
+    <div class="fnode ao2">📰 Agent Veille</div><div class="farr">→</div>
+    <div class="fnode ab2">💡 Agent Idées</div><div class="farr">→</div>
+    <div class="fnode ag2">✍️ Agent Rédaction</div><div class="farr">→</div>
+    <div class="fnode" style="border-color:rgba(139,92,246,.4);color:#a78bfa">🔴 Agent Critique</div><div class="farr">→</div>
+    <div class="fnode ao2">📱 Agent Publication</div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-news"></i> Ce que fait le système</div>
+      <ul class="sl">
+        <li>Surveille les actualités du secteur chaque matin</li>
+        <li>Identifie les sujets tendance pertinents</li>
+        <li>Génère 5 idées de posts LinkedIn par semaine</li>
+        <li>Rédige les posts, les critique, les améliore</li>
+        <li>Programme la publication au meilleur moment</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-chart-line"></i> Résultats mesurables</div>
+      <ul class="sl">
+        <li><strong>5x plus de contenu</strong> produit par semaine</li>
+        <li><strong>80% de temps économisé</strong> sur la rédaction</li>
+        <li><strong>Cohérence de ton</strong> garantie sur tous les posts</li>
+        <li><strong>Idées toujours fraîches</strong> basées sur l'actualité</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="tc" id="uc2">
+  <div class="wb"><strong>Vente B2B</strong> — Machine de prospection automatisée</div>
+  <div class="flow">
+    <div class="fnode ao2">🎯 ICP défini</div><div class="farr">→</div>
+    <div class="fnode ab2">🔍 Agent Sourcing</div><div class="farr">→</div>
+    <div class="fnode ag2">🧠 Agent Enrichissement</div><div class="farr">→</div>
+    <div class="fnode" style="border-color:rgba(245,158,11,.4);color:var(--ac)">✉️ Agent Outreach</div><div class="farr">→</div>
+    <div class="fnode ag2">📊 CRM mis à jour</div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-user-search"></i> Agent Sourcing</div>
+      <ul class="sl">
+        <li>Identifie les prospects selon critères ICP</li>
+        <li>Collecte email, LinkedIn, taille entreprise</li>
+        <li>Vérifie la validité des contacts</li>
+        <li>Priorise selon le score potentiel</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-mail-forward"></i> Agent Outreach</div>
+      <ul class="sl">
+        <li>Rédige un email personnalisé pour chaque prospect</li>
+        <li>Adapte l'angle selon le secteur du prospect</li>
+        <li>Programme les relances intelligentes</li>
+        <li>Adapte le message selon les réponses reçues</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="tc" id="uc3">
+  <div class="wb"><strong>RH & Recrutement</strong> — Pipeline de recrutement intelligent</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-file-cv"></i> Agent Screening</div>
+      <ul class="sl">
+        <li>Analyse les CVs reçus automatiquement</li>
+        <li>Compare avec la fiche de poste</li>
+        <li>Score chaque candidat 1-10 avec justification</li>
+        <li>Génère un résumé pour le recruteur</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-calendar"></i> Agent Logistique</div>
+      <ul class="sl">
+        <li>Envoie les accusés de réception personnalisés</li>
+        <li>Planifie les entretiens dans les agendas</li>
+        <li>Prépare les questions d'entretien sur mesure</li>
+        <li>Fait le suivi post-entretien automatiquement</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sb"><strong>Résultat :</strong> Réduction de 50% du temps de recrutement. Meilleure expérience candidat. Zéro candidat "perdu" dans le processus.</div>
+</div>
+
+<div class="tc" id="uc4">
+  <div class="wb"><strong>Finance & Comptabilité</strong> — Automatisation des tâches répétitives</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct"><i class="ti ti-receipt"></i> Agent Factures</div>
+      <ul class="sl">
+        <li>Lit les PDFs de factures reçues</li>
+        <li>Extrait : montant, fournisseur, date, TVA</li>
+        <li>Catégorise automatiquement</li>
+        <li>Crée l'écriture comptable</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ct"><i class="ti ti-report-analytics"></i> Agent Reporting</div>
+      <ul class="sl">
+        <li>Consolide les données financières</li>
+        <li>Génère le rapport mensuel automatiquement</li>
+        <li>Détecte les anomalies et alertes</li>
+        <li>Prépare les prévisions de trésorerie</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sb"><strong>Résultat :</strong> 80% de temps économisé sur la saisie. Zéro erreur de double saisie. Reporting disponible en temps réel.</div>
+</div>
+
+<div class="tc" id="uc5">
+  <div class="wb"><strong>Support Client</strong> — Traitement intelligent des demandes</div>
+  <div class="flow">
+    <div class="fnode ao2">📬 Ticket entrant</div><div class="farr">→</div>
+    <div class="fnode ab2">🏷️ Agent Triage</div><div class="farr">→</div>
+    <div class="fnode ag2">🤖 Agent Réponse</div><div class="farr">→</div>
+    <div class="fnode" style="border-color:rgba(245,158,11,.4);color:var(--ac)">👤 Humain (si besoin)</div>
+  </div>
+  <div class="sb"><strong>Résultat :</strong> 60% des tickets résolus automatiquement. Temps de réponse de 24h à 5 minutes. Agents humains concentrés sur les cas complexes à valeur ajoutée.</div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(5)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(7)"><i class="ti ti-arrow-right"></i> Module 7 : Implémentation</button>
+</div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="sec" id="m7">
+<div class="sh">
+  <div class="sh-n">Module 07 — Mise en Œuvre</div>
+  <div class="sh-t">Implémenter Votre Premier Système</div>
+  <div class="sh-s">La roadmap concrète pour passer de l'idée au système déployé chez un client.</div>
+</div>
+
+<h3>La roadmap en 4 phases</h3>
+<div class="steps">
+  <div class="step"><div class="snum">1</div><div class="sb2"><div class="st">Phase Exploration (J1-J3) — Comprendre le processus métier</div><div class="sd">Observez, documentez, mesurez. Combien de temps prend le processus ? Qui l'exécute ? Quelles données entrent et sortent ? Ne pensez pas encore aux agents.</div></div></div>
+  <div class="step"><div class="snum">2</div><div class="sb2"><div class="st">Phase Conception (J4-J7) — Dessiner l'architecture</div><div class="sd">Remplissez un Agent Canvas pour chaque agent. Choisissez le pattern (séquentiel en premier). Définissez les interfaces entre agents. Validez avec le client.</div></div></div>
+  <div class="step"><div class="snum">3</div><div class="sb2"><div class="st">Phase Prototype (J8-J14) — Construire le MVP</div><div class="sd">Implémentez avec Claude Projects d'abord. Testez manuellement. Identifiez les cas limites. Itérez rapidement. Pas besoin que ce soit parfait.</div></div></div>
+  <div class="step"><div class="snum">4</div><div class="sb2"><div class="st">Phase Production (J15-J30) — Automatiser et monitorer</div><div class="sd">Connectez à n8n ou Make. Automatisez les déclencheurs. Mettez en place le monitoring. Formez les utilisateurs. Mesurez les résultats.</div></div></div>
+</div>
+
+<h3>Votre premier workflow n8n : Qualification de leads automatique</h3>
+<div class="code"><span class="cm">## Workflow n8n — 6 nœuds</span>
+
+<span class="ck">1. DÉCLENCHEUR</span> : Formulaire web soumis (Webhook)
+   → Reçoit les données du prospect
+
+<span class="ck">2. EXTRACTION</span> : Nœud "Set"
+   → Organise les champs : nom, email, besoin, budget
+
+<span class="ck">3. ENRICHISSEMENT</span> : Nœud "HTTP Request" → Apollo.io
+   → Ajoute : secteur, taille entreprise, LinkedIn
+
+<span class="ck">4. AGENT IA</span> : Nœud "Claude" (via API Anthropic)
+   → Prompt : "Analyse ce prospect et donne un score 1-10..."
+   → Retourne : score, catégorie, recommandation
+
+<span class="ck">5. CONDITION</span> : Nœud "If"
+   → Si score ≥ 7 : aller vers Email Prioritaire
+   → Si score &lt; 7 : aller vers Email Standard + CRM
+
+<span class="ck">6. ACTION</span> : Nœud "Gmail" + Nœud "HubSpot"
+   → Envoie email personnalisé ET met à jour le CRM</div>
+
+<h3>Prompt type pour un agent orchestrateur</h3>
+<div class="code"><span class="cm">## Template Prompt Orchestrateur</span>
+
+<span class="ck">IDENTITÉ :</span>
+Tu es le Chef de Projet IA d'[Entreprise]. Tu coordonnes une équipe
+d'agents spécialisés pour [objectif global].
+
+<span class="ck">CONTEXTE :</span>
+Tu reçois : [description des entrées]
+Ton équipe comprend : Agent A (rôle), Agent B (rôle), Agent C (rôle)
+
+<span class="ck">PROCESSUS :</span>
+1. Analyser la demande et identifier les agents à mobiliser
+2. Déléguer chaque sous-tâche à l'agent approprié
+3. Vérifier que les sorties sont conformes avant de les passer à l'étape suivante
+4. Agréger les résultats en une réponse cohérente
+
+<span class="ck">RÈGLES :</span>
+- Si une information manque, demande-la AVANT de commencer
+- Signale toute ambiguïté ou cas limite
+- Ne délègue jamais [actions critiques] sans validation humaine
+
+<span class="ck">FORMAT DE SORTIE :</span>
+[Spécifier exactement ce que l'orchestrateur doit produire]</div>
+
+<h3>Checklist de déploiement</h3>
+<ul class="cli" id="cl7">
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Le processus métier est documenté et validé avec le client</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Chaque agent a une mission unique et claire</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Les entrées et sorties de chaque agent sont définies précisément</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Le prototype a été testé sur 20+ cas réels</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Les cas d'erreur sont gérés (données manquantes, API down)</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Un agent validateur protège les actions irréversibles</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Le monitoring est en place (alertes si le système plante)</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Les utilisateurs ont été formés et un guide est disponible</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Les résultats sont mesurables (KPIs avant/après définis)</span></li>
+  <li class="cll" onclick="tCk(this)"><input type="checkbox"> <span>Un contrat de maintenance est en place</span></li>
+</ul>
+<div class="pgw" style="position:static;margin-bottom:16px">
+  <div class="pgt"><span class="pgl">Déploiement prêt</span><span class="pgp" id="cl7-pct">0%</span></div>
+  <div class="pgb"><div class="pgf" id="cl7-fill" style="width:0%"></div></div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(6)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(8)"><i class="ti ti-arrow-right"></i> Module 8 : Devenir Expert</button>
+</div>
+</div>
+
+<!-- MODULE 8 -->
+<div class="sec" id="m8">
+<div class="sh">
+  <div class="sh-n">Module 08 — Expertise</div>
+  <div class="sh-t">Devenir Expert Consultant IA</div>
+  <div class="sh-s">La méthodologie d'audit, le calcul du ROI et les réponses aux objections pour convaincre vos clients.</div>
+</div>
+
+<h3>La méthode ARIA — Auditer n'importe quelle entreprise</h3>
+<div class="steps">
+  <div class="step"><div class="snum">A</div><div class="sb2"><div class="st">Analyser — Cartographier les processus (2-4h)</div><div class="sd">Listez tous les processus répétitifs. Demandez : "Qu'est-ce que vous faites tous les jours qui prend du temps et où vous n'avez pas besoin de créativité ?" Ces tâches sont vos cibles.</div></div></div>
+  <div class="step"><div class="snum">R</div><div class="sb2"><div class="st">Ranger — Prioriser par impact et faisabilité</div><div class="sd">Matrice 2x2 : Impact fort + Faisabilité haute = Commencez ici. Ce sont vos "quick wins" qui justifient votre mission et convainquent le client.</div></div></div>
+  <div class="step"><div class="snum">I</div><div class="sb2"><div class="st">Imaginer — Concevoir le système d'agents</div><div class="sd">Pour chaque processus prioritaire, remplissez un Agent Canvas. Proposez 2-3 architectures possibles avec les avantages/inconvénients de chacune.</div></div></div>
+  <div class="step"><div class="snum">A</div><div class="sb2"><div class="st">Automatiser — Implémenter et mesurer</div><div class="sd">Construisez le MVP en 2 semaines max. Mesurez le temps économisé dès la semaine 1. Les résultats rapides cimentent la relation client.</div></div></div>
+</div>
+
+<h3>Calculateur ROI — Votre outil de vente</h3>
+<p>Utilisez cet outil en rendez-vous client pour montrer le retour sur investissement concret.</p>
+<div class="roi-wrap">
+  <div class="roi-row">
+    <label class="roi-lbl">Heures/semaine sur le processus cible</label>
+    <input class="roi-fi" id="roi-h" type="number" value="10" oninput="upRoi()">
+  </div>
+  <div class="roi-row">
+    <label class="roi-lbl">Coût horaire moyen (€)</label>
+    <input class="roi-fi" id="roi-c" type="number" value="45" oninput="upRoi()">
+  </div>
+  <div class="roi-row">
+    <label class="roi-lbl">Gain de temps estimé (%)</label>
+    <input class="roi-fi" id="roi-g" type="number" value="70" oninput="upRoi()">
+  </div>
+  <div class="roi-row">
+    <label class="roi-lbl">Investissement projet (€)</label>
+    <input class="roi-fi" id="roi-i" type="number" value="8000" oninput="upRoi()">
+  </div>
+  <div class="roi-out">
+    <div><span class="roi-rv" id="roi-sem">0 €</span><span class="roi-rl">économisé / semaine</span></div>
+    <div><span class="roi-rv" id="roi-an">0 €</span><span class="roi-rl">économisé / an</span></div>
+    <div><span class="roi-rv" id="roi-ret">0 mois</span><span class="roi-rl">retour sur investissement</span></div>
+    <div><span class="roi-rv" id="roi-roi">0x</span><span class="roi-rl">ROI sur 3 ans</span></div>
+  </div>
+</div>
+
+<h3>Réponses aux 5 objections les plus fréquentes</h3>
+<div class="g2">
+  <div class="card">
+    <div class="ct" style="color:#fcd34d"><i class="ti ti-message-question"></i> "C'est trop cher"</div>
+    <p style="font-size:13px">Montrez le ROI avec le calculateur. "Votre équipe passe 10h/semaine sur ce processus. À 45€/h, ça fait 23 400€/an. Notre solution coûte 8 000€ une fois et se rembourse en 5 mois."</p>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:#fcd34d"><i class="ti ti-message-question"></i> "On n'est pas prêts"</div>
+    <p style="font-size:13px">"C'est précisément pour ça que je suis là. Vous n'avez pas besoin de compétences techniques. Je m'occupe de tout et vous formons vos équipes. Vous n'avez qu'à valider les résultats."</p>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:#fcd34d"><i class="ti ti-message-question"></i> "Et si l'IA fait des erreurs ?"</div>
+    <p style="font-size:13px">"Les systèmes que je conçois incluent toujours des agents validateurs et des boucles de contrôle humain pour les décisions importantes. L'IA fait la première passe, l'humain valide."</p>
+  </div>
+  <div class="card">
+    <div class="ct" style="color:#fcd34d"><i class="ti ti-message-question"></i> "Nos données sont confidentielles"</div>
+    <p style="font-size:13px">"Je peux déployer les agents sur votre infrastructure interne ou utiliser des modèles avec des accords de confidentialité (Claude ne ré-entraîne pas sur vos données d'entreprise)."</p>
+  </div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(7)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(9)"><i class="ti ti-arrow-right"></i> Module 9 : Votre Business</button>
+</div>
+</div>
+
+<!-- MODULE 9 -->
+<div class="sec" id="m9">
+<div class="sh">
+  <div class="sh-n">Module 09 — Business Model</div>
+  <div class="sh-t">Construire Votre Offre de Service</div>
+  <div class="sh-s">De votre positionnement à votre tarification, tout ce qu'il faut pour lancer votre activité de consultant IA.</div>
+</div>
+
+<h3>Définir votre niche</h3>
+<div class="ib"><strong>Règle d'or :</strong> Plus votre niche est précise, plus vous êtes crédible et cher. "Expert IA pour cabinets de courtage en assurance" vaut 3x plus que "Consultant IA généraliste".</div>
+
+<div class="g3">
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-building"></i> Par secteur</div>
+    <p style="font-size:13px">Choisissez un secteur que vous connaissez déjà (votre historique professionnel). La crédibilité est immédiate.</p>
+    <p style="font-size:12px;color:var(--ac)">Ex: Courtage, Immobilier, Cabinet comptable</p>
+  </div>
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-activity"></i> Par processus</div>
+    <p style="font-size:13px">Spécialisez-vous sur un type d'automatisation (prospection, support, onboarding) applicable à plusieurs secteurs.</p>
+    <p style="font-size:12px;color:var(--ac)">Ex: "Expert automatisation prospection B2B"</p>
+  </div>
+  <div class="card">
+    <div class="ct" style="font-size:13px"><i class="ti ti-users"></i> Par taille client</div>
+    <p style="font-size:13px">PME 10-50 personnes (budget 5-20k€), ETI 50-500 (20-100k€), Grand compte (100k€+). Chaque segment a ses codes.</p>
+    <p style="font-size:12px;color:var(--ac)">Ex: "IA pour PME sans DSI"</p>
+  </div>
+</div>
+
+<h3>Vos 3 offres de service</h3>
+<div class="g3">
+  <div class="offer">
+    <div class="oh s1">
+      <div class="on" style="color:#60a5fa">Diagnostic IA</div>
+      <div class="op" style="color:#60a5fa">1 500 – 3 000 €</div>
+    </div>
+    <div class="ob">
+      <div class="ol">Audit de 2 jours sur site</div>
+      <div class="ol">Cartographie des processus automatisables</div>
+      <div class="ol">Rapport ROI détaillé avec priorités</div>
+      <div class="ol">Roadmap d'implémentation sur 6 mois</div>
+      <div class="ol">Présentation aux dirigeants</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:12px">Porte d'entrée. Risque zéro pour le client. Convertit en projet dans 60% des cas.</p>
+    </div>
+  </div>
+  <div class="offer">
+    <div class="oh s2">
+      <div class="on">Déploiement Agent</div>
+      <div class="op">8 000 – 25 000 €</div>
+    </div>
+    <div class="ob">
+      <div class="ol">Conception + implémentation complète</div>
+      <div class="ol">1 à 3 agents spécialisés selon complexité</div>
+      <div class="ol">Intégration aux outils existants</div>
+      <div class="ol">Formation des équipes (2 jours)</div>
+      <div class="ol">Support 3 mois inclus</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:12px">Votre produit principal. Facturez au projet, pas au jour. La valeur est dans le résultat.</p>
+    </div>
+  </div>
+  <div class="offer">
+    <div class="oh s3">
+      <div class="on" style="color:#a78bfa">Formation & Coaching</div>
+      <div class="op" style="color:#a78bfa">2 000 – 8 000 €/jour</div>
+    </div>
+    <div class="ob">
+      <div class="ol">Formation intra-entreprise (1-3 jours)</div>
+      <div class="ol">Ateliers pratiques sur leurs cas d'usage</div>
+      <div class="ol">Coaching mensuel des équipes IA</div>
+      <div class="ol">Certification interne créée sur mesure</div>
+      <div class="ol">Supports pédagogiques livrés</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:12px">Scalable. Vous pouvez former 20 personnes au même tarif qu'une. Bon complément au déploiement.</p>
+    </div>
+  </div>
+</div>
+
+<h3>Votre pipeline commercial — 90 premiers jours</h3>
+<div class="steps">
+  <div class="step"><div class="snum">J1</div><div class="sb2"><div class="st">Définissez votre niche et positionnement</div><div class="sd">Choisissez 1 secteur, 1 type de processus, 1 segment de taille d'entreprise. Rédigez votre phrase de positionnement en 1 ligne.</div></div></div>
+  <div class="step"><div class="snum">J7</div><div class="sb2"><div class="st">Construisez votre preuve de concept</div><div class="sd">Créez un système d'agents pour votre propre activité ou pour un ami entrepreneur. C'est votre première étude de cas.</div></div></div>
+  <div class="step"><div class="snum">J30</div><div class="sb2"><div class="st">Premier client — Mission gratuite ou à prix réduit</div><div class="sd">Proposez un diagnostic à prix coûtant (ou gratuit) à une entreprise de votre réseau. L'objectif : obtenir un témoignage et une étude de cas.</div></div></div>
+  <div class="step"><div class="snum">J60</div><div class="sb2"><div class="st">Systématisez votre prospection</div><div class="sd">Ironique mais utile : utilisez des agents IA pour trouver vos propres clients. Pipeline LinkedIn + emails personnalisés + suivi automatisé.</div></div></div>
+  <div class="step"><div class="snum">J90</div><div class="sb2"><div class="st">Premier client payant et témoignage vidéo</div><div class="sd">Avec 1-2 études de cas et témoignages, votre crédibilité est établie. Augmentez vos tarifs et ciblez des clients plus grands.</div></div></div>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(8)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn pr" onclick="gm(10)"><i class="ti ti-arrow-right"></i> Module 10 : Ressources</button>
+</div>
+</div>
+
+<!-- MODULE 10 -->
+<div class="sec" id="m10">
+<div class="sh">
+  <div class="sh-n">Module 10 — Ressources</div>
+  <div class="sh-t">Aller Plus Loin</div>
+  <div class="sh-s">Documentation, communautés et prochaines étapes pour continuer à progresser.</div>
+</div>
+
+<div class="g2">
+  <div class="card">
+    <div class="ct"><i class="ti ti-book"></i> Documentation essentielle</div>
+    <ul class="sl">
+      <li><strong>docs.anthropic.com</strong> — Claude API, agents, outils</li>
+      <li><strong>modelcontextprotocol.io</strong> — MCP officiel</li>
+      <li><strong>docs.n8n.io</strong> — Tutoriels n8n complets</li>
+      <li><strong>docs.crewai.com</strong> — Framework multi-agents</li>
+      <li><strong>langchain.com/docs</strong> — LangGraph pour agents</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-brand-youtube"></i> Chaînes YouTube incontournables</div>
+    <ul class="sl">
+      <li><strong>Matt Wolfe</strong> — Actualités IA hebdomadaires</li>
+      <li><strong>David Ondrej</strong> — Agents no-code pratiques</li>
+      <li><strong>Cole Medin</strong> — Tutoriels agents avancés</li>
+      <li><strong>Liam Ottley</strong> — Business IA / agences</li>
+      <li><strong>AI Explained</strong> — Analyse technique claire</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-users-group"></i> Communautés actives</div>
+    <ul class="sl">
+      <li><strong>Reddit r/LocalLLaMA</strong> — Communauté technique</li>
+      <li><strong>Discord Anthropic</strong> — Utilisateurs Claude</li>
+      <li><strong>LinkedIn "AI Automation"</strong> — Réseau professionnel</li>
+      <li><strong>Slack n8n Community</strong> — Entraide workflows</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><i class="ti ti-trending-up"></i> Votre veille hebdomadaire</div>
+    <ul class="sl">
+      <li><strong>The Rundown AI</strong> — Newsletter quotidienne</li>
+      <li><strong>Ben's Bites</strong> — Résumé hebdo accessible</li>
+      <li><strong>TLDR AI</strong> — 5 min d'actu chaque matin</li>
+      <li><strong>Nathan.ai</strong> — Stratégie IA pour business</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Votre plan d'action — Dès aujourd'hui</h3>
+<div class="steps">
+  <div class="step"><div class="snum">1</div><div class="sb2"><div class="st">Cette semaine — Choisissez votre premier cas d'usage</div><div class="sd">Prenez un processus dans votre vie professionnelle ou celle d'un proche. Identifiez les 5 composantes de l'agent. Créez-le dans Claude Projects.</div></div></div>
+  <div class="step"><div class="snum">2</div><div class="sb2"><div class="st">Ce mois-ci — Connectez à n8n</div><div class="sd">Créez un compte n8n gratuit. Reproduisez votre agent Claude dans un workflow automatisé. Testez avec 10 cas réels.</div></div></div>
+  <div class="step"><div class="snum">3</div><div class="sb2"><div class="st">Dans 3 mois — Premier client</div><div class="sd">Identifiez 3 entreprises dans votre réseau où ce système apporterait de la valeur. Proposez un diagnostic gratuit. Obtenez un témoignage.</div></div></div>
+</div>
+
+<div class="cta-f">
+  <h3>Prêt à construire votre premier système multi-agents ?</h3>
+  <p>Commencez par un Agent Canvas : choisissez un processus, définissez les 5 composantes, et lancez votre prototype dans Claude Projects aujourd'hui.</p>
+  <button class="cta-btn" onclick="sendPrompt('Je veux créer mon premier système multi-agents. Processus cible : [décrivez votre processus]. Aide-moi à remplir l\'Agent Canvas et à construire le prototype.')">
+    <i class="ti ti-rocket"></i> Créer mon premier agent maintenant
+  </button>
+</div>
+
+<div class="nftr">
+  <button class="nbtn" onclick="gm(9)"><i class="ti ti-arrow-left"></i> Précédent</button>
+  <button class="nbtn" onclick="gm(1)"><i class="ti ti-refresh"></i> Recommencer</button>
+</div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+var cur=1, tot=10, scores={}, qCounts={q1:2,q2:1};
+function gm(n){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('m'+n).classList.add('on');
+  document.querySelectorAll('.mbtn')[n-1].classList.add('active');
+  cur=n;
+  var p=Math.round(n/tot*100);
+  document.getElementById('pg-fill').style.width=p+'%';
+  document.getElementById('pg-pct').textContent=p+'%';
+  document.getElementById('pg-lbl').textContent='Module '+n+' / '+tot;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function st(grp,idx,btn){
+  var tabs=document.querySelectorAll('#'+grp+idx).length?[document.getElementById(grp+idx)]:[];
+  document.querySelectorAll('[id^="'+grp+'"]').forEach(t=>t.classList.remove('on'));
+  btn.closest('.dtab').querySelectorAll('.dbtn').forEach(b=>b.classList.remove('active'));
+  var el=document.getElementById(grp+idx);
+  if(el) el.classList.add('on');
+  btn.classList.add('active');
+}
+function qa(qid,btn,ok){
+  var box=btn.parentElement;
+  if(box.querySelector('.ok')) return;
+  box.querySelectorAll('.qo').forEach(b=>b.disabled=true);
+  btn.classList.add(ok?'ok':'ko');
+  if(ok && !scores[qid]){scores[qid]=1; showScore(cur);}
+}
+function showScore(m){
+  var box=document.getElementById('sc'+m);
+  if(!box) return;
+  var keys=Object.keys(scores).filter(k=>k.startsWith('q'+m)||k.startsWith('q'+m+'a'));
+  // count total qs for this module - simplified
+  var total=m===1?2:1;
+  var got=Object.keys(scores).filter(k=>k.match(new RegExp('^q'+m))).length;
+  box.style.display='block';
+  document.getElementById('sv'+m).textContent=got+'/'+total;
+}
+function tCk(li){
+  var cb=li.querySelector('input');
+  cb.checked=!cb.checked;
+  li.classList.toggle('ck',cb.checked);
+  var all=li.parentElement.querySelectorAll('input');
+  var checked=li.parentElement.querySelectorAll('input:checked').length;
+  var pct=Math.round(checked/all.length*100);
+  var id=li.parentElement.id;
+  var pfill=document.getElementById(id+'-fill');
+  var ppct=document.getElementById(id+'-pct');
+  if(pfill) pfill.style.width=pct+'%';
+  if(ppct) ppct.textContent=pct+'%';
+}
+function vEx2(){
+  var v=document.getElementById('ex2-ta').value.trim();
+  var r=document.getElementById('ex2-res');
+  r.style.display='block';
+  if(v.length<50){r.style.background='rgba(239,68,68,.1)';r.style.color='#fca5a5';r.textContent='Développez davantage votre réponse. Décrivez chaque agent et son rôle précis.';return;}
+  var words=v.toLowerCase();
+  var agents=(words.match(/agent/g)||[]).length;
+  if(agents>=2){r.style.background='rgba(16,185,129,.1)';r.style.color='#6ee7b7';r.textContent='✓ Excellente réponse ! Vous avez identifié plusieurs agents avec des rôles distincts. Le pattern séquentiel est effectivement le plus adapté ici.';}
+  else{r.style.background='rgba(245,158,11,.1)';r.style.color='#fcd34d';r.textContent='Bien ! Pensez à identifier au moins 2-3 agents distincts avec des rôles bien séparés (collecte des données, rédaction de la fiche, relecture/optimisation).';}
+}
+function vEx3(){
+  var v=document.getElementById('ex3-ta').value.trim();
+  var r=document.getElementById('ex3-res');
+  r.style.display='block';
+  var kws=['mission','entrée','sortie','mémoire','outil','règle'];
+  var found=kws.filter(k=>v.toLowerCase().includes(k)).length;
+  if(found>=4){r.style.background='rgba(16,185,129,.1)';r.style.color='#6ee7b7';r.textContent='✓ Canvas complet ! Vous avez couvert '+found+'/6 composantes. Votre agent est bien conçu.';}
+  else{r.style.background='rgba(245,158,11,.1)';r.style.color='#fcd34d';r.textContent='Vous avez couvert '+found+'/6 composantes. N\'oubliez pas : Mission, Entrées, Sorties, Mémoire, Outils, Règles.';}
+}
+function upRoi(){
+  var h=parseFloat(document.getElementById('roi-h').value)||0;
+  var c=parseFloat(document.getElementById('roi-c').value)||0;
+  var g=parseFloat(document.getElementById('roi-g').value)||0;
+  var inv=parseFloat(document.getElementById('roi-i').value)||1;
+  var sem=h*c*(g/100);
+  var an=sem*52;
+  var ret=inv/sem/4;
+  var roi=an*3/inv;
+  document.getElementById('roi-sem').textContent=Math.round(sem).toLocaleString('fr')+'€';
+  document.getElementById('roi-an').textContent=Math.round(an).toLocaleString('fr')+'€';
+  document.getElementById('roi-ret').textContent=ret<1?'< 1 mois':Math.round(ret)+' mois';
+  document.getElementById('roi-roi').textContent=roi.toFixed(1)+'x';
+}
+function sendPrompt(t){if(window.sendPrompt) window.sendPrompt(t);}
+upRoi();
+</script>
+</body>
+</html>
